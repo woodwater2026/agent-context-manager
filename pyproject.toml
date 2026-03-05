@@ -1,0 +1,64 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agent-context-manager"
+version = "0.1.0"
+description = "Intelligent context management for AI agents with cost optimization"
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+authors = [
+    {name = "Water Woods", email = "woodwater2026@gmail.com"},
+]
+keywords = ["ai", "llm", "context", "tokens", "optimization", "cost"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dependencies = [
+    "tiktoken>=0.5.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "black>=23.0.0",
+    "isort>=5.12.0",
+    "mypy>=1.0.0",
+]
+llm = [
+    "openai>=1.0.0",
+    "anthropic>=0.8.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/woodwater2026/agent-context-manager"
+Repository = "https://github.com/woodwater2026/agent-context-manager"
+Issues = "https://github.com/woodwater2026/agent-context-manager/issues"
+
+[project.scripts]
+agent-context-manager = "agent_context_manager.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agent_context_manager"]
+
+[tool.black]
+line-length = 88
+target-version = ['py38']
+
+[tool.isort]
+profile = "black"
+line_length = 88
